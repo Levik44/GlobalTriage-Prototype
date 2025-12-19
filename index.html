@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Global Triage AI — Multi-Role v3.4</title>
+  <link rel="stylesheet" href="style.css?v=34">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="assets/logo.png" class="logo-small" alt="Global Triage AI" />
+      <span>Global Triage AI</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="lang-toggle">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="hy">HY</button>
+    </div>
+    <div class="userbox">
+      <span id="userRoleBadge" class="role-badge"></span>
+      <button id="logoutBtn" class="btn outline small">Logout</button>
+    </div>
+  </header>
+
+  <!-- Provider progress (hidden on lists; shows only in workflow) -->
+  <div id="progressWrap" class="progress-wrap" style="display:none;"></div>
+
+  <!-- Patient banner -->
+  <div id="patientBanner" class="patient-banner" style="display:none;">
+    <div class="patient-snapshot">
+      <div class="snapshot-main">
+        <div class="snapshot-line">
+          <div class="snap-photo">👤</div>
+          <div class="snap-name-block">
+            <div>
+              <span id="snapName" class="snap-name"></span>
+            </div>
+            <div class="snapshot-line small compact-row">
+              <span id="snapMRN" class="snap-pill id-pill"></span>
+              <span id="snapAgeSex" class="snap-pill"></span>
+              <span id="snapAdmit" class="snap-pill secondary"></span>
+              <span id="snapPriority" class="snap-pill priority"></span>
+            </div>
+          </div>
+        </div>
+        <div class="snapshot-line small">
+          <span class="snap-icon">🩺</span>
+          <span id="snapCC" class="snap-cc"></span>
+        </div>
+        <div class="snapshot-line small">
+          <span class="snap-icon">📊</span>
+          <span id="snapVitals" class="snap-pill secondary"></span>
+        </div>
+      </div>
+      <div class="snapshot-risks small">
+        <span class="snap-icon">⚡</span>
+        <span id="snapRisks"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <section id="loginScreen" class="screen active">
+    <div class="login-card">
+      <img src="assets/logo.png" class="logo-large" alt="logo" style="width:112px;height:auto" />
+      <h1>Global Triage AI</h1>
+      <p class="subtitle" data-i18n="login_subtitle">AI Powered Clinical Decision Support</p>
+      <div class="login-form">
+      <label data-i18n="login_username_label">Username</label><input type="text" id="username" placeholder="Enter username" />
+      <label data-i18n="login_password_label">Password</label><input type="password" id="password" placeholder="Enter password" />
+      <button id="loginBtn" class="btn">Login</button>
+        <p class="muted small" style="margin-top:.5rem;">Demo: <code>admit1/pass</code>, <code>drsmith/pass</code>, <code>quality/pass</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSION DASHBOARD -->
+  <section id="admissionDash" class="screen">
+    <div class="content">
+      <h2>Patient Intake (Admission Staff)</h2>
+
+      <div class="card">
+        <h3>Search for Returning Patient</h3>
+        <div class="filters-row">
+          <div class="search">
+            <input type="text" id="admitSearchBox" placeholder="Search by name or MRN…" />
+            <button id="admitSearchBtn" class="btn outline small">Search</button>
+          </div>
+          <button id="admitNewBtn" class="btn">Create New Patient / Encounter</button>
+        </div>
+        <table class="tbl" style="margin-top:.6rem;">
+          <thead><tr><th>Patient</th><th>MRN</th><th>Last Seen</th><th>Actions</th></tr></thead>
+          <tbody id="admitSearchResults"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Recent Encounters</h3>
+        <div class="filters-row" style="margin-bottom:0.5rem;">
+          <label class="chk"><input type="checkbox" id="admitHideDischarged" checked /> Hide discharged</label>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Admitted</th><th>Patient</th><th>MRN</th><th>Status</th><th>Room</th><th>Data</th><th>Actions</th></tr></thead>
+        <tbody id="admissionList"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVIDER DASHBOARD -->
+  <section id="providerDash" class="screen">
+    <div class="content">
+      <h2 data-i18n="provider_encounters_title">Provider — Encounters</h2>
+      <div class="filters card">
+        <div class="filters-row">
+          <div>
+        <label class="chk" data-i18n="provider_show_active"><input type="checkbox" id="showActive" checked> Show Active</label>
+          </div>
+          <div class="search">
+            <input type="text" id="searchBox" placeholder="Search by name or MRN…" />
+            <button id="searchBtn" class="btn outline small">Search</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Admitted</th><th>Patient</th><th>MRN</th><th>Status</th><th>Primary Chief Complaint</th><th>Room</th><th>Actions</th></tr></thead>
+          <tbody id="providerList"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="adminDash" class="screen">
+    <div class="content">
+      <h2 data-i18n="admin_reports_title">Admin — Reports</h2>
+      <div class="card">
+        <h3 data-i18n="quality_kpis_title">Quality KPIs</h3>
+        <div id="qualityKpiRow" class="kpi-row"></div>
+      </div>
+
+      <div class="card">
+        <h3>Recommendation Adherence (Overall)</h3>
+        <table class="tbl">
+          <thead><tr><th>Date</th><th>Patient</th><th>Module</th><th>Score</th><th>Recommended</th><th>Provider Dispo</th><th>Match?</th></tr></thead>
+          <tbody id="adhReport"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Quality Charts</h3>
+        <div class="charts">
+          <div class="chart"><div class="chart-title">Encounters by Status</div><div id="chartStatus" class="bar-chart"></div></div>
+          <div class="chart"><div class="chart-title">Avg Score by Module</div><div id="chartModuleAvg" class="bar-chart"></div></div>
+          <div class="chart"><div class="chart-title">Adherence Rate</div><div id="chartAdherence" class="bar-chart"></div></div>
+        </div>
+      </div>
+
+      <!-- NEW: Provider-focused trends -->
+      <div class="card">
+        <h3>Provider Trends</h3>
+        <div class="charts">
+          <div class="chart"><div class="chart-title">Encounters per Provider (last 90 days)</div><div id="chartByProvider" class="bar-chart"></div></div>
+          <div class="chart"><div class="chart-title">Adherence % by Provider</div><div id="chartAdhProvider" class="bar-chart"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOGRAPHICS -->
+  <section id="demoScreen" class="screen">
+    <div class="content">
+      <h2>Patient Demographics</h2>
+      <div class="form-card">
+        <form id="demoForm">
+          <label>Patient Name</label>
+          <div class="inline">
+            <input type="text" id="pfname" placeholder="First" required />
+            <input type="text" id="pmname" placeholder="Middle" />
+            <input type="text" id="plname" placeholder="Last" required />
+          </div>
+          <input type="hidden" id="pname" />
+          <label>Medical Record #</label>
+          <div class="inline"><input type="text" id="mrn" /><button id="genMrnBtn" class="btn outline small" type="button">Auto-Generate</button></div>
+          <label>Date of Birth</label><input type="date" id="dob" required />
+          <label>Sex</label>
+          <div class="inline sex-group">
+            <label class="radio-pill">
+              <input type="radio" name="sex" value="Male" id="sexMale" />
+              <span>Male</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="sex" value="Female" id="sexFemale" />
+              <span>Female</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="sex" value="Other" id="sexOther" />
+              <span>Other</span>
+            </label>
+          </div>
+
+          <!-- CC dropdowns with “Other” -->
+          <label>Primary Chief Complaint</label>
+          <div class="inline">
+            <select id="cc1Sel"></select>
+            <input type="text" id="cc1Other1" class="other-input" placeholder="Specify other…" style="display:none;" />
+          </div>
+
+          <label>Secondary Chief Complaint</label>
+          <div class="inline">
+            <select id="cc2Sel"></select>
+            <input type="text" id="cc2Other1" class="other-input" placeholder="Specify other…" style="display:none;" />
+          </div>
+          <div class="inline">
+            <input type="text" id="cc1Other" class="other-input" placeholder="Specify other…" style="display:none;" />
+          </div>
+
+          <div class="inline">
+            <input type="text" id="cc2Other" class="other-input" placeholder="Specify other…" style="display:none;" />
+          </div>
+
+
+
+          
+
+          
+          
+<h3>Vital Signs (Optional)</h3>
+
+<div class="vitalGrid">
+  <div class="vitalRow">
+    <label class="vitalLabel">Systolic BP</label>
+    <input type="number" id="v_sbp" class="vitalInput" placeholder="e.g., 120">
+  </div>
+  <div class="vitalRow">
+    <label class="vitalLabel">Diastolic BP</label>
+    <input type="number" id="v_dbp" class="vitalInput" placeholder="e.g., 80">
+  </div>
+  <div class="vitalRow">
+    <label class="vitalLabel">Heart Rate</label>
+    <input type="number" id="v_hr" class="vitalInput" placeholder="e.g., 72">
+  </div>
+  <div class="vitalRow">
+    <label class="vitalLabel">Respiratory Rate</label>
+    <input type="number" id="v_rr" class="vitalInput" placeholder="e.g., 16">
+  </div>
+  <div class="vitalRow">
+    <label class="vitalLabel">Oxygen Saturation (%)</label>
+    <input type="number" id="v_spo2" class="vitalInput" placeholder="e.g., 98">
+  </div>
+  <div class="vitalRow">
+    <label class="vitalLabel">Temperature (°C)</label>
+    <input type="number" id="v_temp" class="vitalInput" step="0.1" placeholder="e.g., 37.0">
+  </div>
+</div>
+
+    
+
+          <label>Room # (optional)</label><input type="text" id="room" placeholder="e.g., ED-12" />
+
+          <details class="risk-card">
+            <summary>Additional Risk Factors &amp; Notes (Optional)</summary>
+            <div class="risk-grid">
+              <div class="risk-column">
+                <h4>Past Medical History</h4>
+                <label class="risk-toggle"><input type="checkbox" id="rfCancer" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">History of cancer</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfVTE" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Prior DVT / PE</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfHeart" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Heart disease (CAD / CHF)</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfDiabetes" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Diabetes</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfCOPD" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">COPD / chronic lung disease</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfStrokeTIA" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Stroke / TIA</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfRenal" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Chronic kidney disease</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfLiver" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Chronic liver disease</span></label>
+              </div>
+              <div class="risk-column">
+                <h4>Medications &amp; Risk Factors</h4>
+                <label class="risk-toggle"><input type="checkbox" id="rfAnticoag" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">On anticoagulant</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfHormone" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">On hormonal therapy</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfSmoker" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Current smoker</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfRecentSurgery" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Recent surgery (last 4 weeks)</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfImmobilization" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Recent immobilization</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfLongTravel" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Long travel &gt; 6 hours</span></label>
+                <label class="risk-toggle"><input type="checkbox" id="rfPregnancy" /><span class="risk-toggle-pill"><span class="risk-toggle-knob"></span></span><span class="risk-toggle-text">Pregnant (if applicable)</span></label>
+              </div>
+              <div class="risk-column">
+                <h4>Admission Notes</h4>
+                <label>Priority</label>
+                <div class="priority-group" id="admPriorityGroup">
+                  <button type="button" class="priority-pill" data-priority="Low">1</button>
+                  <button type="button" class="priority-pill" data-priority="Medium">2</button>
+                  <button type="button" class="priority-pill" data-priority="High">3</button>
+                  <button type="button" class="priority-pill" data-priority="Urgent">4</button>
+                  <input type="hidden" id="admPriority" value="">
+                </div>
+                <label>General Notes</label>
+                <textarea id="admNotes" rows="4" placeholder="Optional context for provider (family concerns, baseline status, etc.)"></textarea>
+              </div>
+            </div>
+          </details>
+
+
+          <div class="actions"><button id="saveDemoBtn" class="btn">Save Demographics</button><button id="cancelDemoBtn" class="btn outline" type="button">Cancel</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITION SELECTION -->
+  <section id="conditionScreen" class="screen">
+    <div class="content">
+      <h2>Select Suspected Condition</h2>
+      
+      <div id="scoreSuggestPanel" class="score-suggest-panel"></div>
+
+      <main class="grid">
+<div class="module-card" data-module="sPESI"><div class="icon">🫁</div><h3>PESI</h3><p>Pulmonary Embolism</p></div>
+<div class="module-card" data-module="CHA2DS2-VASc"><div class="icon">⚡</div><h3>CHA₂DS₂-VASc</h3><p>Atrial Fibrillation</p></div>
+<div class="module-card" data-module="CURB65"><div class="icon">💨</div><h3>CURB-65</h3><p>Pneumonia</p></div>
+<div class="module-card" data-module="HEART"><div class="icon">❤️</div><h3>HEART</h3><p>Chest Pain</p></div>
+<div class="module-card" data-module="TIMI"><div class="icon">❤️</div><h3>TIMI</h3><p>ACS / Chest Pain</p></div>
+<div class="module-card" data-module="GRACE"><div class="icon">📈</div><h3>GRACE</h3><p>ACS Mortality Risk</p></div>
+<div class="module-card" data-module="EDACS"><div class="icon">🏥</div><h3>EDACS</h3><p>ED Chest Pain</p></div>
+<div class="module-card" data-module="Wells_DVT"><div class="icon">🦵</div><h3>Wells DVT</h3><p>DVT Probability</p></div>
+<div class="module-card" data-module="Geneva"><div class="icon">🚨</div><h3>Geneva</h3><p>PE Probability</p></div>
+<div class="module-card" data-module="qSOFA"><div class="icon">🧪</div><h3>qSOFA</h3><p>Sepsis Risk</p></div>
+<div class="module-card" data-module="SIRS"><div class="icon">🌡️</div><h3>SIRS</h3><p>Sepsis Screening</p></div>
+<div class="module-card" data-module="NEWS2"><div class="icon">📊</div><h3>NEWS2</h3><p>Early Warning Score</p></div>
+<div class="module-card" data-module="MEWS"><div class="icon">📊</div><h3>MEWS</h3><p>Early Warning Score</p></div>
+<div class="module-card" data-module="NIHSS"><div class="icon">🧠</div><h3>NIHSS</h3><p>Stroke Severity (simplified)</p></div>
+<div class="module-card" data-module="FASTED"><div class="icon">⚡</div><h3>FAST-ED</h3><p>Stroke Screen</p></div>
+<div class="module-card" data-module="CPSS"><div class="icon">🧠</div><h3>CPSS</h3><p>Stroke Screen</p></div>
+<div class="module-card" data-module="CSRS"><div class="icon">💤</div><h3>CSRS</h3><p>Syncope Risk</p></div>
+<div class="module-card" data-module="AIR"><div class="icon">🩻</div><h3>AIR</h3><p>Appendicitis Risk</p></div>
+<div class="module-card" data-module="Alvarado"><div class="icon">🩻</div><h3>Alvarado</h3><p>Appendicitis Risk</p></div>
+<div class="module-card" data-module="RTS"><div class="icon">🩺</div><h3>RTS</h3><p>Trauma Severity</p></div>
+<div class="module-card" data-module="GCS"><div class="icon">🧠</div><h3>GCS</h3><p>Consciousness</p></div>
+<div class="module-card" data-module="CSpine"><div class="icon">🦴</div><h3>C-Spine</h3><p>Cervical Spine Clearance</p></div>
+      </main>
+<div class="nav-actions">
+  <button id="condBackBtn" class="btn outline">Back</button>
+</div>
+
+<div class="card no-score-card">
+  <h3>Discharge Without Scoring</h3>
+  <p class="muted small">Use when a risk score is not applicable. Document brief discharge notes below.</p>
+  <div class="inline">
+    <label style="font-size:0.9rem;">Discharge Date/Time</label>
+    <input id="noScoreDischargeAt" type="datetime-local" />
+  </div>
+  <textarea id="noScoreNotes" rows="3" placeholder="Discharge notes..."></textarea>
+  <div class="actions">
+    <button id="noScoreDischargeBtn" class="btn danger">Discharge Patient</button>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- ASSESSMENT -->
+  <section id="assessmentScreen" class="screen">
+    <div class="content">
+      <h2 id="moduleTitle">Clinical Assessment</h2>
+
+      <!-- NEW: Score choice guidance (Pros/Cons) shown on Assessment page -->
+      <div id="scoreChoicePanel" class="score-choice-panel" style="display:none;">
+        <button type="button" id="scoreChoiceToggle" class="score-choice-toggle">
+          <span id="scoreChoiceToggleText">Why choose this score?</span>
+          <span id="scoreChoiceChevron" class="chev">▾</span>
+        </button>
+        <div id="scoreChoiceBody" class="score-choice-body" style="display:none;"></div>
+      </div>
+      <div class="card">
+        <div class="assist-note">Answer the following to calculate risk. Hover labels for definitions.</div>
+        <form id="questionForm" class="form-grid"></form>
+        <div id="admSummaryCard" class="card" style="margin-top:1rem; display:none;">
+          <h3>Admissions Notes &amp; Risk Factors</h3>
+          <div id="admSummaryBody" class="adm-summary-body">No additional information captured by admissions.</div>
+        </div>
+        <div class="divider"></div>
+        <div class="actions"><button id="calcBtn" class="btn">Calculate</button><button id="assessBackBtn" class="btn outline">Back</button></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="gestaltScreen" class="screen">
+    <div class="content">
+      <h2>Clinical Gestalt</h2>
+      <div class="card">
+        <p>Based on your overall clinical judgment, how likely is this disease for this patient?</p>
+        <label for="gestaltSlider"><strong>Likelihood of disease (%)</strong></label>
+        <input type="range" id="gestaltSlider" min="0" max="100" value="0" />
+        <div style="font-size:2rem; margin-top:.5rem;">
+          <span id="gestaltValue">0</span>%
+        </div>
+        <div class="actions" style="margin-top:1.5rem;">
+          <button type="button" class="btn outline" id="gestaltBackBtn">Back</button>
+          <button type="button" class="btn" id="gestaltNextBtn">Continue to Recommendation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- RECOMMENDATION (reverted look) -->
+  <section id="recScreen" class="screen">
+    <div class="content">
+      <h2>Recommendation</h2>
+      <div class="rec-wrapper">
+        <div class="tiles">
+          <div class="tile score">
+            <div class="tile-heading">Score</div>
+            <div id="scoreValue" class="tile-value">—</div>
+            <div id="scoreLabel" class="tile-sub">—</div>
+          </div>
+          <div class="tile risk">
+            <div class="tile-heading">Risk</div>
+            <div id="riskValue" class="tile-value">—</div>
+            <div id="riskDesc" class="tile-sub">—</div>
+          </div>
+        </div>
+        <div id="recommendPanel" class="recommend-panel">
+          <div class="panel-heading">Recommendation</div>
+          <div id="recommendText" class="panel-body">—</div>
+        </div>
+        <div id="cautionPanel" class="caution-panel" style="display:none;">
+          <div class="panel-heading warn">Clinical Caution</div>
+          <div id="cautionText" class="panel-body">—</div>
+        </div>
+      </div>
+      <div class="nav-actions"><button id="recBackBtn" class="btn outline">Back</button><button id="toDispositionBtn" class="btn">Next: Disposition</button></div>
+    </div>
+  </section>
+
+  <!-- DISPOSITION -->
+  <section id="dispoScreen" class="screen">
+    <div class="content">
+      <h2>Provider Disposition Plan</h2>
+
+      <!-- Modern banner -->
+      <div id="dispoStatus" class="dispo-status modern">
+        <div class="badge score" id="dispoScoreBadge">Score: —</div>
+        <div class="badge rec" id="dispoRecBadge">Recommendation: —</div>
+        <div class="mini meta" id="dispoMeta">Module: —</div>
+      </div>
+
+      <div class="form-card">
+        <form id="dispoForm">
+          <label>Disposition Decision</label><select id="decision"></select>
+          <label>Clinical Impression / Notes</label><textarea id="notes" rows="4" placeholder="Brief clinical summary..."></textarea>
+          <label>Follow-up Instructions</label><textarea id="followup" rows="3" placeholder="e.g., PCP in 48h, return precautions..."></textarea>
+          <label>Provider Signature</label>
+          <div class="signature-box">
+            <canvas id="signaturePad" width="300" height="150"></canvas>
+            <div style="margin-top:.5rem;">
+              <button type="button" class="btn outline" id="sigClearBtn">Clear</button>
+            </div>
+          </div>
+          <input type="hidden" id="signature" />
+          <div class="actions"><button id="saveDispoBtn" class="btn">Save & Continue</button><button id="dispoBackBtn" class="btn outline" type="button">Back</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY / SUBMIT -->
+  <section id="summaryScreen" class="screen">
+    <div class="content">
+      <h2>Encounter Summary</h2>
+      <div class="card">
+        <pre id="summaryText" class="summary-pre"></pre>
+        <div class="actions"><button id="copyBtn" class="btn">Copy Summary</button><button id="submitBtn" class="btn outline">Submit Encounter</button><button id="sumBackBtn" class="btn outline">Back</button></div>
+        <div id="copyStatus" class="muted" style="margin-top:.5rem;display:none;">✅ Summary copied to clipboard</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admission “Start Encounter” popup -->
+  <div id="dischargeModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Discharge Encounter</h3>
+      <div class="modal-grid">
+        <div><label>Discharge Date/Time</label><input id="dischargeDate" type="datetime-local" /></div>
+        <div>
+          <label>Discharge Reason</label>
+          <select id="dischargeReason">
+            <option value="">(select…)</option>
+            <option value="Improved">Improved / stable for discharge</option>
+            <option value="LeftAgainstAdvice">Left against medical advice (AMA)</option>
+            <option value="Transferred">Transferred to another facility</option>
+            <option value="Deceased">Deceased</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1">
+          <label>Discharge Notes</label>
+          <textarea id="dischargeNotes" rows="3" placeholder="Optional brief clinical summary..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:1rem;display:flex;justify-content:flex-end;gap:.5rem;">
+        <button id="dischargeCancelBtn" class="btn outline">Cancel</button>
+        <button id="dischargeConfirmBtn" class="btn danger">Confirm Discharge</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="encounterModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Start New Encounter</h3>
+      <div class="modal-grid">
+        <div><label>Patient Name</label><input id="m_name" readonly /></div>
+        <div><label>MRN</label><input id="m_mrn" readonly /></div>
+        <div><label>Date of Birth</label><input id="m_dob" readonly /></div>
+        <div><label>Admission Date/Time</label><input id="m_admit" type="datetime-local" /></div>
+        <div><label>Room # (optional)</label><input id="m_room" /></div>
+
+        <!-- CC dropdowns with “Other” -->
+        <div>
+          <label>Primary Chief Complaint</label>
+          <div class="inline">
+            <select id="m_cc1Sel"></select>
+            <input id="m_cc1Other" class="other-input" placeholder="Specify other…" style="display:none;" />
+          </div>
+        </div>
+        <div>
+          <label>Secondary Chief Complaint</label>
+          <div class="inline">
+            <select id="m_cc2Sel"></select>
+            <input id="m_cc2Other" class="other-input" placeholder="Specify other…" style="display:none;" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="m_cancel" class="btn outline">Cancel</button>
+        <button id="m_save" class="btn">Save Encounter</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="./main.js?v=loginfix1"></script>
+
+<script>
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        const loginBtn = document.getElementById("loginBtn");
+        if (loginBtn) loginBtn.click();
+    }
+});
+</script>
+
+<!-- Inclusion / Exclusion Criteria Modal -->
+<div id="iecModal" class="modal">
+  <div class="modal-card">
+    <h3 id="iecTitle">Inclusion / Exclusion Criteria</h3>
+    <div id="iecBody" style="margin:.5rem 0 1rem;font-size:.9rem;line-height:1.4;">
+      <!-- populated by JS -->
+    </div>
+    <div class="actions">
+      <button id="iecNoBtn" class="btn outline danger">Patient DOES NOT Qualify</button>
+      <button id="iecYesBtn" class="btn">Patient Qualifies</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

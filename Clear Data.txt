@@ -1,0 +1,2 @@
+localStorage.clear();
+alert("All Global Triage test data cleared.");

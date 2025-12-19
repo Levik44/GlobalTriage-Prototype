@@ -1,0 +1,1285 @@
+[
+  {
+    "code": "sPESI",
+    "displayName_en": "Simplified PESI (Pulmonary Embolism Severity Index)",
+    "inputs": [
+      {
+        "name": "age",
+        "label_en": "Age (years)",
+        "type": "number"
+      },
+      {
+        "name": "cancer",
+        "label_en": "Active Cancer",
+        "type": "boolean",
+        "desc_en": "Active cancer: receiving treatment, treated within last 6 months, or metastatic disease."
+      },
+      {
+        "name": "chf",
+        "label_en": "History of Heart Failure",
+        "type": "boolean",
+        "desc_en": "History of chronic heart failure with symptoms or reduced EF."
+      },
+      {
+        "name": "hr_over_110",
+        "label_en": "Heart Rate > 110 bpm",
+        "type": "boolean",
+        "desc_en": "Heart rate strictly greater than 110 beats per minute."
+      },
+      {
+        "name": "sbp_under_100",
+        "label_en": "Systolic BP < 100 mmHg",
+        "type": "boolean",
+        "desc_en": "Systolic blood pressure <100 mm Hg."
+      },
+      {
+        "name": "spo2_under_90",
+        "label_en": "O2 Saturation < 90%",
+        "type": "boolean",
+        "desc_en": "Oxygen saturation <90% on room air."
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "cancer": 1,
+        "chf": 1,
+        "hr_over_110": 1,
+        "sbp_under_100": 1,
+        "spo2_under_90": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 0,
+          "label_en": "Low risk (30-day mortality < 1%)"
+        },
+        {
+          "min": 1,
+          "max": 5,
+          "label_en": "High risk (30-day mortality > 8%)"
+        }
+      ]
+    }
+  },
+  {
+    "code": "CHA2DS2-VASc",
+    "displayName_en": "CHA\u2082DS\u2082-VASc (Atrial Fibrillation Stroke Risk)",
+    "inputs": [
+      {
+        "name": "chf",
+        "label_en": "Congestive Heart Failure",
+        "type": "boolean",
+        "desc_en": "Clinical heart failure or documented LV dysfunction."
+      },
+      {
+        "name": "htn",
+        "label_en": "Hypertension",
+        "type": "boolean",
+        "desc_en": "Hypertension: systolic BP \u2265130/80 mm Hg on at least two occasions or on antihypertensive treatment."
+      },
+      {
+        "name": "age75",
+        "label_en": "Age \u2265 75 years",
+        "type": "boolean"
+      },
+      {
+        "name": "diabetes",
+        "label_en": "Diabetes Mellitus",
+        "type": "boolean",
+        "desc_en": "Diabetes mellitus: diagnosed type 1 or 2 diabetes or HbA1c \u22656.5%."
+      },
+      {
+        "name": "stroke",
+        "label_en": "Prior Stroke/TIA/Thromboembolism",
+        "type": "boolean",
+        "desc_en": "Prior stroke, TIA or systemic thromboembolism."
+      },
+      {
+        "name": "vascular",
+        "label_en": "Vascular Disease (MI, PAD, etc.)",
+        "type": "boolean"
+      },
+      {
+        "name": "age65_74",
+        "label_en": "Age 65\u201374 years",
+        "type": "boolean"
+      },
+      {
+        "name": "sex_female",
+        "label_en": "Female Sex",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "chf": 1,
+        "htn": 1,
+        "age75": 2,
+        "diabetes": 1,
+        "stroke": 2,
+        "vascular": 1,
+        "age65_74": 1,
+        "sex_female": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 0,
+          "label_en": "Low risk (No anticoagulation recommended)"
+        },
+        {
+          "min": 1,
+          "max": 1,
+          "label_en": "Moderate risk (Consider anticoagulation)"
+        },
+        {
+          "min": 2,
+          "max": 9,
+          "label_en": "High risk (Anticoagulation recommended)"
+        }
+      ]
+    }
+  },
+  {
+    "code": "CURB65",
+    "displayName_en": "CURB-65 (Community-Acquired Pneumonia Severity)",
+    "inputs": [
+      {
+        "name": "confusion",
+        "label_en": "Confusion",
+        "type": "boolean",
+        "desc_en": "New disorientation to person, place or time (AMT \u22648/10)."
+      },
+      {
+        "name": "urea_over_7",
+        "label_en": "Urea > 7 mmol/L",
+        "type": "boolean",
+        "desc_en": "Serum urea >7 mmol/L (about BUN >20 mg/dL)."
+      },
+      {
+        "name": "rr_over_30",
+        "label_en": "Respiratory Rate \u2265 30",
+        "type": "boolean",
+        "desc_en": "Respiratory rate \u226530 breaths per minute."
+      },
+      {
+        "name": "sbp_under_90",
+        "label_en": "Systolic BP < 90 mmHg",
+        "type": "boolean",
+        "desc_en": "Systolic blood pressure <90 mm Hg or diastolic \u226460 mm Hg."
+      },
+      {
+        "name": "age_over_65",
+        "label_en": "Age \u2265 65",
+        "type": "boolean",
+        "desc_en": "Age 65 years or older."
+      }
+    ],
+    "calculation": {
+      "type": "sum_booleans",
+      "map": {
+        "confusion": 1,
+        "urea_over_7": 1,
+        "rr_over_30": 1,
+        "sbp_under_90": 1,
+        "age_over_65": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 outpatient treatment likely appropriate"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "label_en": "Moderate risk \u2014 consider inpatient treatment"
+        },
+        {
+          "min": 3,
+          "max": 5,
+          "label_en": "High risk \u2014 consider ICU admission"
+        }
+      ]
+    }
+  },
+  {
+    "code": "HEART",
+    "displayName_en": "HEART Score (Chest Pain Risk Stratification)",
+    "inputs": [
+      {
+        "name": "history",
+        "label_en": "History (slightly/moderately/highly suspicious)",
+        "type": "choice",
+        "choices": [
+          "slight",
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "name": "ecg",
+        "label_en": "ECG (normal/nonspecific/ST deviation)",
+        "type": "choice",
+        "choices": [
+          "normal",
+          "nonspecific",
+          "st_deviation"
+        ]
+      },
+      {
+        "name": "age",
+        "label_en": "Age (years)",
+        "type": "number"
+      },
+      {
+        "name": "risk_factors",
+        "label_en": "Number of risk factors (0\u20133+)",
+        "type": "number",
+        "desc_en": "Risk factors such as hypertension, hyperlipidemia, diabetes, smoking, obesity or family history of CAD."
+      },
+      {
+        "name": "troponin",
+        "label_en": "Troponin (normal/1\u20133x/>3x normal)",
+        "type": "choice",
+        "choices": [
+          "normal",
+          "1-3x",
+          ">3x"
+        ],
+        "desc_en": "Troponin elevation relative to the local laboratory upper limit of normal."
+      }
+    ],
+    "calculation": {
+      "type": "sum_fields",
+      "derived_scores": [
+        {
+          "field": "age_score",
+          "formula": "age < 45 ? 0 : age < 65 ? 1 : 2"
+        },
+        {
+          "field": "risk_factors_score",
+          "formula": "risk_factors == 0 ? 0 : risk_factors <= 2 ? 1 : 2"
+        }
+      ],
+      "sum_fields": [
+        "history_score",
+        "ecg_score",
+        "age_score",
+        "risk_factors_score",
+        "troponin_score"
+      ],
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 3,
+          "label_en": "Low risk \u2014 discharge possible"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "label_en": "Moderate risk \u2014 observation advised"
+        },
+        {
+          "min": 7,
+          "max": 10,
+          "label_en": "High risk \u2014 consider early invasive strategy"
+        }
+      ]
+    }
+  },
+  {
+    "code": "TIMI",
+    "displayName_en": "TIMI Score (ACS)",
+    "inputs": [
+      {
+        "name": "age65",
+        "label_en": "Age \u2265 65 years",
+        "type": "boolean"
+      },
+      {
+        "name": "risk_factors",
+        "label_en": "\u2265 3 CAD risk factors",
+        "type": "boolean"
+      },
+      {
+        "name": "known_cad",
+        "label_en": "Known coronary stenosis \u2265 50%",
+        "type": "boolean"
+      },
+      {
+        "name": "st_changes",
+        "label_en": "ST deviation on ECG",
+        "type": "boolean"
+      },
+      {
+        "name": "recent_angina",
+        "label_en": ">= 2 angina events in last 24h",
+        "type": "boolean"
+      },
+      {
+        "name": "aspirin_use",
+        "label_en": "Aspirin use in last 7 days",
+        "type": "boolean"
+      },
+      {
+        "name": "elevated_markers",
+        "label_en": "Elevated cardiac biomarkers",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "sum_booleans",
+      "map": {
+        "age65": 1,
+        "risk_factors": 1,
+        "known_cad": 1,
+        "st_changes": 1,
+        "recent_angina": 1,
+        "aspirin_use": 1,
+        "elevated_markers": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 2,
+          "label_en": "Low risk \u2014 consider early discharge / observation"
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "label_en": "Intermediate risk \u2014 observation and aggressive medical therapy"
+        },
+        {
+          "min": 5,
+          "max": 7,
+          "label_en": "High risk \u2014 consider early invasive strategy"
+        }
+      ]
+    }
+  },
+  {
+    "code": "qSOFA",
+    "displayName_en": "qSOFA (Sepsis)",
+    "inputs": [
+      {
+        "name": "sbp_leq_100",
+        "label_en": "SBP \u2264 100 mmHg",
+        "type": "boolean"
+      },
+      {
+        "name": "rr_geq_22",
+        "label_en": "Respiratory rate \u2265 22/min",
+        "type": "boolean"
+      },
+      {
+        "name": "ams",
+        "label_en": "Altered mental status",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "sum_booleans",
+      "map": {
+        "sbp_leq_100": 1,
+        "rr_geq_22": 1,
+        "ams": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 continue routine monitoring"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "High risk \u2014 consider sepsis, escalate care / ICU evaluation"
+        }
+      ]
+    }
+  },
+  {
+    "code": "SIRS",
+    "displayName_en": "SIRS Criteria",
+    "inputs": [
+      {
+        "name": "temp_abnormal",
+        "label_en": "Temp <36\u00b0C or >38\u00b0C",
+        "type": "boolean"
+      },
+      {
+        "name": "hr_gt_90",
+        "label_en": "HR > 90 bpm",
+        "type": "boolean"
+      },
+      {
+        "name": "rr_gt_20_or_paco2_lt32",
+        "label_en": "RR > 20/min or PaCO\u2082 < 32",
+        "type": "boolean"
+      },
+      {
+        "name": "wbc_abnormal",
+        "label_en": "WBC < 4 or > 12 x10\u2079/L, or >10% bands",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "sum_booleans",
+      "map": {
+        "temp_abnormal": 1,
+        "hr_gt_90": 1,
+        "rr_gt_20_or_paco2_lt32": 1,
+        "wbc_abnormal": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "SIRS negative or 1 criterion \u2014 low likelihood of sepsis"
+        },
+        {
+          "min": 2,
+          "max": 4,
+          "label_en": "\u2265 2 criteria \u2014 possible sepsis, evaluate further"
+        }
+      ]
+    }
+  },
+  {
+    "code": "NEWS2",
+    "displayName_en": "NEWS2 (Early Warning Score)",
+    "inputs": [
+      {
+        "name": "resp_abnormal",
+        "label_en": "Abnormal respirations / oxygenation",
+        "type": "boolean"
+      },
+      {
+        "name": "bp_abnormal",
+        "label_en": "Low blood pressure",
+        "type": "boolean"
+      },
+      {
+        "name": "hr_abnormal",
+        "label_en": "Marked tachycardia or bradycardia",
+        "type": "boolean"
+      },
+      {
+        "name": "temp_abnormal",
+        "label_en": "Abnormal temperature",
+        "type": "boolean"
+      },
+      {
+        "name": "conscious_abnormal",
+        "label_en": "New confusion or reduced consciousness",
+        "type": "boolean"
+      },
+      {
+        "name": "o2_requirement",
+        "label_en": "On supplemental oxygen",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "resp_abnormal": 2,
+        "bp_abnormal": 2,
+        "hr_abnormal": 1,
+        "temp_abnormal": 1,
+        "conscious_abnormal": 3,
+        "o2_requirement": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 4,
+          "label_en": "Low NEWS2 \u2014 routine observations"
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "label_en": "Medium NEWS2 \u2014 increased monitoring / review"
+        },
+        {
+          "min": 7,
+          "max": 20,
+          "label_en": "High NEWS2 \u2014 urgent clinical review / critical care team"
+        }
+      ]
+    }
+  },
+  {
+    "code": "MEWS",
+    "displayName_en": "Modified Early Warning Score (MEWS)",
+    "inputs": [
+      {
+        "name": "resp_abnormal",
+        "label_en": "Abnormal respiratory rate",
+        "type": "boolean"
+      },
+      {
+        "name": "hr_abnormal",
+        "label_en": "HR very high or low",
+        "type": "boolean"
+      },
+      {
+        "name": "bp_low",
+        "label_en": "SBP markedly low",
+        "type": "boolean"
+      },
+      {
+        "name": "conscious_abnormal",
+        "label_en": "Altered level of consciousness",
+        "type": "boolean"
+      },
+      {
+        "name": "temp_abnormal",
+        "label_en": "Abnormal temperature",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "resp_abnormal": 1,
+        "hr_abnormal": 1,
+        "bp_low": 2,
+        "conscious_abnormal": 2,
+        "temp_abnormal": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low MEWS \u2014 continue routine care"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Moderate MEWS \u2014 increased observations"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "High MEWS \u2014 urgent review / possible escalation"
+        }
+      ]
+    }
+  },
+  {
+    "code": "Wells_DVT",
+    "displayName_en": "Wells Score (DVT)",
+    "inputs": [
+      {
+        "name": "active_cancer",
+        "label_en": "Active cancer",
+        "type": "boolean"
+      },
+      {
+        "name": "paralysis_or_plaster",
+        "label_en": "Paralysis, paresis, or recent plaster immobilization of legs",
+        "type": "boolean"
+      },
+      {
+        "name": "recent_bedridden_or_surgery",
+        "label_en": "Bedridden \u2265 3 days recently or major surgery",
+        "type": "boolean"
+      },
+      {
+        "name": "tender_veins",
+        "label_en": "Localized tenderness along deep veins",
+        "type": "boolean"
+      },
+      {
+        "name": "leg_swelling",
+        "label_en": "Entire leg swollen",
+        "type": "boolean"
+      },
+      {
+        "name": "calf_diff_gt_3cm",
+        "label_en": "Calf swelling > 3 cm vs. other leg",
+        "type": "boolean"
+      },
+      {
+        "name": "pitting_edema",
+        "label_en": "Pitting edema confined to symptomatic leg",
+        "type": "boolean"
+      },
+      {
+        "name": "collateral_veins",
+        "label_en": "Collateral superficial veins",
+        "type": "boolean"
+      },
+      {
+        "name": "alternative_diag_more_likely",
+        "label_en": "Alternative diagnosis at least as likely as DVT",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "active_cancer": 1,
+        "paralysis_or_plaster": 1,
+        "recent_bedridden_or_surgery": 1,
+        "tender_veins": 1,
+        "leg_swelling": 1,
+        "calf_diff_gt_3cm": 1,
+        "pitting_edema": 1,
+        "collateral_veins": 1,
+        "alternative_diag_more_likely": -2
+      },
+      "interpretation": [
+        {
+          "min": -2,
+          "max": 0,
+          "label_en": "Low probability \u2014 consider D-dimer first"
+        },
+        {
+          "min": 1,
+          "max": 2,
+          "label_en": "Moderate probability \u2014 imaging may be needed"
+        },
+        {
+          "min": 3,
+          "max": 20,
+          "label_en": "High probability \u2014 proceed to imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "Geneva",
+    "displayName_en": "Revised Geneva Score (PE)",
+    "inputs": [
+      {
+        "name": "age_gt_65",
+        "label_en": "Age > 65 years",
+        "type": "boolean"
+      },
+      {
+        "name": "previous_dvt_pe",
+        "label_en": "Previous DVT or PE",
+        "type": "boolean"
+      },
+      {
+        "name": "surgery_fracture",
+        "label_en": "Surgery or fracture within 1 month",
+        "type": "boolean"
+      },
+      {
+        "name": "active_malignancy",
+        "label_en": "Active malignancy",
+        "type": "boolean"
+      },
+      {
+        "name": "unilateral_leg_pain",
+        "label_en": "Unilateral lower limb pain",
+        "type": "boolean"
+      },
+      {
+        "name": "hemoptysis",
+        "label_en": "Hemoptysis",
+        "type": "boolean"
+      },
+      {
+        "name": "hr_75_94",
+        "label_en": "HR 75\u201394 bpm",
+        "type": "boolean"
+      },
+      {
+        "name": "hr_ge_95",
+        "label_en": "HR \u2265 95 bpm",
+        "type": "boolean"
+      },
+      {
+        "name": "pain_on_deep_vein_palp",
+        "label_en": "Pain on deep venous palpation and unilateral oedema",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "age_gt_65": 1,
+        "previous_dvt_pe": 3,
+        "surgery_fracture": 2,
+        "active_malignancy": 2,
+        "unilateral_leg_pain": 3,
+        "hemoptysis": 2,
+        "hr_75_94": 3,
+        "hr_ge_95": 5,
+        "pain_on_deep_vein_palp": 4
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 3,
+          "label_en": "Low PE probability"
+        },
+        {
+          "min": 4,
+          "max": 10,
+          "label_en": "Intermediate PE probability"
+        },
+        {
+          "min": 11,
+          "max": 30,
+          "label_en": "High PE probability"
+        }
+      ]
+    }
+  },
+  {
+    "code": "GRACE",
+    "displayName_en": "GRACE Risk Score (ACS, simplified)",
+    "inputs": [
+      {
+        "name": "age_high",
+        "label_en": "Advanced age",
+        "type": "boolean"
+      },
+      {
+        "name": "hr_high",
+        "label_en": "High heart rate",
+        "type": "boolean"
+      },
+      {
+        "name": "sbp_low",
+        "label_en": "Low systolic BP",
+        "type": "boolean"
+      },
+      {
+        "name": "creatinine_high",
+        "label_en": "Renal dysfunction",
+        "type": "boolean"
+      },
+      {
+        "name": "killip_class_high",
+        "label_en": "Killip class > I",
+        "type": "boolean"
+      },
+      {
+        "name": "cardiac_arrest",
+        "label_en": "Cardiac arrest at admission",
+        "type": "boolean"
+      },
+      {
+        "name": "st_deviation",
+        "label_en": "ST-segment deviation",
+        "type": "boolean"
+      },
+      {
+        "name": "elevated_markers",
+        "label_en": "Elevated cardiac enzymes",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "age_high": 2,
+        "hr_high": 1,
+        "sbp_low": 2,
+        "creatinine_high": 1,
+        "killip_class_high": 2,
+        "cardiac_arrest": 3,
+        "st_deviation": 2,
+        "elevated_markers": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 3,
+          "label_en": "Lower risk \u2014 consider standard monitoring"
+        },
+        {
+          "min": 4,
+          "max": 7,
+          "label_en": "Intermediate risk \u2014 closer observation"
+        },
+        {
+          "min": 8,
+          "max": 30,
+          "label_en": "Higher risk \u2014 consider aggressive therapy / ICU"
+        }
+      ]
+    }
+  },
+  {
+    "code": "EDACS",
+    "displayName_en": "EDACS (Emergency Dept. ACS Score, simplified)",
+    "inputs": [
+      {
+        "name": "age_ge_50",
+        "label_en": "Age \u2265 50",
+        "type": "boolean"
+      },
+      {
+        "name": "male_sex",
+        "label_en": "Male sex",
+        "type": "boolean"
+      },
+      {
+        "name": "known_risk_factors",
+        "label_en": "\u2265 3 cardiac risk factors or known CAD",
+        "type": "boolean"
+      },
+      {
+        "name": "pain_radiation",
+        "label_en": "Pain radiating to arm, neck, or jaw",
+        "type": "boolean"
+      },
+      {
+        "name": "diaphoresis",
+        "label_en": "Diaphoresis with pain",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "age_ge_50": 2,
+        "male_sex": 1,
+        "known_risk_factors": 2,
+        "pain_radiation": 2,
+        "diaphoresis": 1
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 3,
+          "label_en": "Low EDACS \u2014 often suitable for early discharge if ECG/troponin OK"
+        },
+        {
+          "min": 4,
+          "max": 8,
+          "label_en": "Intermediate EDACS \u2014 observe and repeat testing"
+        },
+        {
+          "min": 9,
+          "max": 20,
+          "label_en": "High EDACS \u2014 consider higher-level care / cardiology consult"
+        }
+      ]
+    }
+  },
+  {
+    "code": "NIHSS",
+    "displayName_en": "NIH Stroke Scale (simplified)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "FASTED",
+    "displayName_en": "FAST-ED Stroke Screen (simplified)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "CPSS",
+    "displayName_en": "Cincinnati Prehospital Stroke Scale",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "CSRS",
+    "displayName_en": "Canadian Syncope Risk Score (simplified)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "AIR",
+    "displayName_en": "Appendicitis Inflammatory Response (simplified)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "Alvarado",
+    "displayName_en": "Alvarado Score (Appendicitis, simplified)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "RTS",
+    "displayName_en": "Revised Trauma Score (simplified)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "GCS",
+    "displayName_en": "Glasgow Coma Scale (category-based placeholder)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  },
+  {
+    "code": "CSpine",
+    "displayName_en": "Canadian C-Spine Rule (simplified)",
+    "inputs": [
+      {
+        "name": "low_risk_features_absent",
+        "label_en": "Low-risk features absent",
+        "type": "boolean"
+      },
+      {
+        "name": "high_risk_features_present",
+        "label_en": "High-risk features present",
+        "type": "boolean"
+      },
+      {
+        "name": "concerning_exam",
+        "label_en": "Concerning exam findings",
+        "type": "boolean"
+      }
+    ],
+    "calculation": {
+      "type": "weighted_booleans",
+      "map": {
+        "low_risk_features_absent": 1,
+        "high_risk_features_present": 2,
+        "concerning_exam": 2
+      },
+      "interpretation": [
+        {
+          "min": 0,
+          "max": 1,
+          "label_en": "Low risk \u2014 consider outpatient or conservative management if consistent with local protocol"
+        },
+        {
+          "min": 2,
+          "max": 3,
+          "label_en": "Intermediate risk \u2014 further testing / imaging may be warranted"
+        },
+        {
+          "min": 4,
+          "max": 20,
+          "label_en": "Higher risk \u2014 consider urgent specialist review / imaging"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,993 @@
+:root{
+  --primary:#1565c0; --primary-dark:#0d47a1;
+  --bg:#e5edf5; --card:#ffffff; --border:#cbd5e1;
+  --text:#0f172a; --muted:#64748b;
+  --danger:#b91c1c; --danger-soft:#fee2e2;
+  --green:#166534; --green-soft:#dcfce7;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+/* Layout */
+.app-header{
+  height:56px;
+  display:flex;
+  align-items:center;
+  padding:0 .9rem;
+  background:#ffffff;
+  border-bottom:1px solid var(--border);
+}
+.app-header .brand{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  font-weight:600;
+}
+.logo-small{height:32px;width:auto;}
+.userbox{display:flex;align-items:center;gap:.5rem;}
+.role-badge{
+  padding:.15rem .5rem;
+  border-radius:999px;
+  background:var(--primary);
+  color:#fff;
+  font-size:.8rem;
+}
+.screen{
+  display:none;
+  min-height:calc(100vh - 56px);
+  padding:1.5rem 1rem 2rem;
+}
+.screen.active{display:block;}
+.content{max-width:1100px;margin:0 auto;}
+.card{
+  background:var(--card);
+  border-radius:.75rem;
+  border:1px solid var(--border);
+  padding:1rem 1.1rem;
+  margin-bottom:1rem;
+}
+/* Login */
+#loginScreen{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.login-card{
+  background:var(--card);
+  border-radius:1rem;
+  border:1px solid var(--border);
+  box-shadow:0 10px 30px rgba(15,23,42,.18);
+  padding:1.8rem 2rem 2rem;
+  max-width:360px;
+  width:100%;
+  text-align:center;
+}
+.logo-large{width:112px;height:auto;display:block;margin:0 auto 12px;}
+.subtitle{margin-top:.25rem;color:var(--muted);}
+.login-form{
+  margin-top:1rem;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:.4rem;
+}
+.login-form label{
+  text-align:left;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.login-form input{
+  padding:.55rem .6rem;
+  border-radius:.45rem;
+  border:1px solid var(--border);
+  font-size:.9rem;
+}
+/* Buttons */
+.btn{
+  border:none;
+  border-radius:.45rem;
+  padding:.5rem .9rem;
+  font-size:.9rem;
+  font-weight:500;
+  cursor:pointer;
+  background:var(--primary);
+  color:#fff;
+}
+.btn.small{padding:.25rem .6rem;font-size:.8rem;}
+.btn.outline{
+  background:transparent;
+  color:var(--primary-dark);
+  border:1px solid var(--primary-dark);
+}
+.btn.danger{
+  background:var(--danger);
+  color:#fff;
+}
+.btn.danger.outline{
+  background:transparent;
+  color:var(--danger);
+  border:1px solid var(--danger);
+}
+.btn:disabled{opacity:.6;cursor:not-allowed;}
+.muted{color:var(--muted);}
+.small{font-size:.85rem;}
+.spacer{flex:1;}
+/* Tables */
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;}
+.tbl th,.tbl td{padding:.55rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+.tbl th{font-weight:600;color:#334155;background:#f8fafc;}
+.tbl .row-actions{display:flex;gap:.35rem;flex-wrap:wrap;}
+/* Forms */
+.form-card{background:var(--card);border-radius:.75rem;border:1px solid var(--border);padding:1rem 1.1rem;}
+form label{display:block;margin-top:.6rem;font-size:.85rem;font-weight:500;}
+form input,form select,form textarea{
+  margin-top:.25rem;
+  padding:.45rem .55rem;
+  border-radius:.4rem;
+  border:1px solid var(--border);
+  font-size:.9rem;
+  width:100%;
+}
+.inline{display:flex;gap:.5rem;align-items:center;}
+.actions{margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;}
+/* Patient banner & workflow */
+.progress-wrap{
+  max-width:1100px;
+  margin:1.2rem auto 0.8rem;
+  padding:0.6rem 1.2rem;
+  display:flex;
+  justify-content:center;
+  font-size:1rem;
+}
+.patient-banner{
+  max-width:1100px;margin:0 auto;
+  margin-top:.4rem;
+  background:#e0f2fe;
+  border-radius:999px;
+  padding:.35rem .9rem;
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  font-size:.85rem;
+}
+.patient-banner .dot{color:#64748b;}
+.nav-actions{margin-top:1rem;display:flex;gap:.5rem;}
+/* Condition cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1rem;
+}
+.module-card{
+  background:var(--card);
+  border-radius:.75rem;
+  border:1px solid var(--border);
+  padding:.8rem .9rem;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+  transition:box-shadow .15s ease, transform .1s ease, border-color .15s ease;
+}
+.module-card .icon{font-size:1.4rem;}
+.module-card h3{margin:0;font-size:1rem;}
+.module-card p{margin:0;font-size:.85rem;color:var(--muted);}
+.module-card:hover{
+  box-shadow:0 10px 25px rgba(15,23,42,.18);
+  transform:translateY(-1px);
+  border-color:var(--primary);
+}
+/* Assessment */
+.assist-note{color:var(--muted);margin-bottom:.6rem;font-size:.9rem;}
+
+/* ---- Score choice guidance panel (Assessment page) ---- */
+.score-choice-panel{margin:.55rem 0 1rem 0;}
+.score-choice-toggle{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  background:#f6f8fc;
+  border:1px solid #e8eefc;
+  border-radius:14px;
+  padding:.7rem .9rem;
+  cursor:pointer;
+  font-weight:600;
+}
+.score-choice-toggle .chev{font-size:1rem;opacity:.75;transition:transform .15s ease;}
+.score-choice-toggle[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.score-choice-body{
+  margin-top:.55rem;
+  background:#ffffff;
+  border:1px solid #eef2ff;
+  border-radius:14px;
+  padding:.85rem .95rem;
+}
+.score-choice-body .sc-section{margin:.55rem 0;}
+.score-choice-body .sc-label{font-weight:700;margin-bottom:.2rem;}
+.score-choice-body ul{margin:.25rem 0 0 1.15rem;}
+.score-choice-body li{margin:.15rem 0;}
+.score-choice-body .sc-caution{
+  margin-top:.65rem;
+  padding:.65rem .75rem;
+  border-radius:12px;
+  border:1px solid #f6d7a6;
+  background:#fff4e5;
+}
+.score-choice-body .sc-caution .sc-label{color:#8a4b00;}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:.9rem 1.1rem;
+  align-items:flex-start;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+  background:#f8fafc;
+  border-radius:.6rem;
+  border:1px solid var(--border);
+  padding:.7rem;
+}
+.field label{font-weight:600;font-size:.85rem;margin-top:0;}
+.toggle{display:flex;align-items:center;gap:.5rem;}
+.toggle .switch{flex:0 0 32px;height:18px;border-radius:999px;background:#e5e7eb;}
+/* Recommendation tiles */
+.rec-wrapper{display:flex;flex-direction:column;gap:1rem;}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;}
+.tile{
+  background:#f8fafc;
+  border-radius:.75rem;
+  border:1px solid var(--border);
+  padding:.8rem;
+}
+.tile-heading{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+.tile-value{font-size:1.4rem;font-weight:700;margin-top:.25rem;}
+.tile-sub{font-size:.9rem;margin-top:.35rem;color:#334155;}
+.recommend-panel,.caution-panel{
+  background:#f8fafc;
+  border-radius:.75rem;
+  border:1px solid var(--border);
+  padding:.8rem .9rem;
+}
+.caution-panel{background:var(--danger-soft);border-color:var(--danger);}
+.panel-heading{font-size:.85rem;font-weight:700;margin-bottom:.25rem;}
+.panel-heading.warn{color:var(--danger);}
+/* Disposition banner */
+.dispo-status.modern{
+  margin-top:.5rem;
+  margin-bottom:.9rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  align-items:center;
+}
+.dispo-status .badge{
+  border-radius:999px;
+  padding:.25rem .7rem;
+  font-size:.8rem;
+}
+.dispo-status .badge.score{background:#e0f2fe;}
+.dispo-status .badge.rec{background:var(--green-soft);}
+.dispo-status .mini.meta{font-size:.8rem;color:var(--muted);}
+/* Summary */
+.summary-pre{
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size:.85rem;
+  white-space:pre-wrap;
+}
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+.modal-card{
+  background:var(--card);
+  border-radius:.8rem;
+  padding:1rem 1.2rem;
+  max-width:640px;
+  width:100%;
+}
+.modal.show{display:flex;}
+/* No-score discharge card */
+.no-score-card textarea{
+  width:100%;
+  resize:vertical;
+}
+/* FIXED TOGGLE SWITCH */
+.toggle .switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+/* the sliding knob */
+.toggle .switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+/* active state */
+.toggle .switch.active {
+  background: var(--primary);
+}
+/* knob slides right when active */
+.toggle .switch.active::before {
+  transform: translateX(14px);
+}
+/* Hide native checkbox, use custom iOS-style switch */
+.toggle .switch-input{
+  position:absolute;
+  opacity:0;
+  width:0;
+  height:0;
+}
+/* === FIXED PROVIDER PROGRESS BAR (FINAL) === */
+#progressWrap {
+  display: block !important;
+  width: 100%;
+  margin: 1rem auto;
+  padding: 0.25rem 0;
+}
+#progressWrap .progress {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1.5rem !important;
+}
+#progressWrap .step {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+#progressWrap .step .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--muted);
+  box-shadow: 0 0 0 3px rgba(21,101,192,0.15);
+}
+#progressWrap .step.active {
+  color: var(--primary);
+  font-weight: 700;
+  text-shadow: 0 0 1px rgba(15,23,42,0.3);
+}
+#progressWrap .step.active .dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px rgba(21,101,192,0.25);
+}
+/* Demographics form sizing */
+#demoForm input[type="text"],
+#demoForm input[type="date"],
+#demoForm select{
+  max-width: 260px;
+}
+#demoForm #pname{
+  max-width: 480px;
+}
+/* Demographics form sizing */
+#demoForm input[type="text"],
+#demoForm input[type="date"],
+#demoForm select{
+  max-width: 260px;
+}
+#demoForm #pname{
+  max-width: 480px;
+}
+/* Disposition plan sizing */
+#dispoForm select,
+#dispoForm textarea,
+#dispoForm input[type="text"]{
+  max-width: 480px;
+}
+#pfname,#pmname,#plname{max-width:160px;}
+/* Highlight recommended condition module */
+#conditionScreen .module-card.recommended{
+  box-shadow: 0 0 0 3px #2563eb;
+  transform: translateY(-2px);
+}
+/* Reference styling in inclusion/exclusion modal */
+#iecBody .iec-ref{
+  margin-top:.75rem;
+  font-size:.8rem;
+}
+/* Quality dashboard layouts */
+.charts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin-top:.35rem;
+}
+.chart{
+  flex:1 1 260px;
+  min-width:220px;
+}
+.bar-chart .bar{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  margin:.2rem 0;
+}
+.bar-chart .label{
+  flex:0 0 50%;
+  font-size:.8rem;
+  color:#334155;
+}
+.bar-chart .value{
+  flex:1;
+  height:.55rem;
+  border-radius:9999px;
+  background:#e5e7eb;
+}
+.bar-chart .count{
+  min-width:2.5rem;
+  text-align:right;
+  font-size:.75rem;
+  color:#4b5563;
+}
+/* KPI tiles */
+.kpi-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+}
+.kpi{
+  flex:1 1 180px;
+  min-width:170px;
+  border-radius:.75rem;
+  border:1px solid var(--border);
+  padding:.75rem 1rem;
+  background:var(--card);
+}
+.kpi-label{
+  font-size:.7rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--muted);
+  margin-bottom:.15rem;
+}
+.kpi-value{
+  font-size:1.4rem;
+  font-weight:600;
+  color:#0f172a;
+}
+.kpi-sub{
+  font-size:.75rem;
+  color:var(--muted);
+  margin-top:.1rem;
+}
+/* language toggle */
+.lang-toggle{
+  display:flex;
+  gap:.25rem;
+  align-items:center;
+  margin-right:.75rem;
+}
+.lang-toggle button{
+  border:1px solid var(--border);
+  background:var(--bg);
+  border-radius:999px;
+  padding:.15rem .5rem;
+  font-size:.7rem;
+  cursor:pointer;
+}
+.lang-toggle button.active{
+  background:#0f172a;
+  color:#f9fafb;
+}
+.vitalInput{width:120px!important;max-width:120px!important;display:inline-block!important;}
+.vitalLabel{width:150px;display:inline-block;font-weight:500;}
+.vitalRow{margin-bottom:10px;}
+.signature-box{
+  border:1px solid #ccc;
+  border-radius:4px;
+  padding:.5rem;
+  background:#fff;
+}
+#signaturePad{
+  width:300px;
+  max-width:300px;
+  height:150px;
+  touch-action:none;
+}
+.risk-card{
+  margin-top:1rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.15);
+  padding:.75rem 1rem;
+  background:rgba(0,0,0,0.12);
+}
+.risk-card summary{
+  font-weight:600;
+  cursor:pointer;
+}
+.risk-grid{
+  margin-top:.75rem;
+  display:grid;
+  gap:1rem;
+}
+@media (min-width: 900px){
+  .risk-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+.risk-column h4{
+  margin:0 0 .5rem 0;
+  font-size:.9rem;
+  opacity:.9;
+}
+.risk-column label{
+  display:block;
+  font-size:.85rem;
+  margin-bottom:.25rem;
+}
+.risk-column textarea{
+  width:100%;
+}
+.adm-summary-body{
+  font-size:.85rem;
+  line-height:1.4;
+}
+.adm-summary-body ul{
+  margin:.25rem 0 0 1.1rem;
+}
+/* Admissions autofill badge */
+.autofill-badge{
+  display:inline-block;
+  margin-left:.5rem;
+  padding:0 .4rem;
+  font-size:.7rem;
+  border-radius:999px;
+  border:1px dashed rgba(255,255,255,0.4);
+  opacity:.8;
+}
+/* PATCH A: Admissions tightened layout */
+.demo-layout{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.5rem;
+}
+.demo-main{
+  flex:2 1 260px;
+}
+.demo-risk{
+  flex:1.3 1 260px;
+}
+/* PATCH A: Modern risk factor toggles */
+.risk-toggle{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  margin-bottom:.35rem;
+  font-size:.85rem;
+}
+.risk-toggle input[type="checkbox"]{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+.risk-toggle-pill{
+  width:2.2rem;
+  height:1.2rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.35);
+  display:flex;
+  align-items:center;
+  padding:0 .15rem;
+  box-sizing:border-box;
+}
+.risk-toggle-knob{
+  width:.8rem;
+  height:.8rem;
+  border-radius:50%;
+  background:rgba(255,255,255,0.7);
+  transform:translateX(0);
+  transition:transform .18s ease-out, background .18s ease-out;
+}
+.risk-toggle-text{
+  opacity:.85;
+}
+.risk-toggle input[type="checkbox"]:checked + .risk-toggle-pill .risk-toggle-knob{
+  transform:translateX(.8rem);
+  background:#0ff;
+}
+/* PATCH B: Provider patient snapshot card */
+.patient-snapshot{
+  margin:0 0 1rem 0;
+  padding:.75rem 1rem;
+  border-radius:.75rem;
+  border:1px solid rgba(255,255,255,0.08);
+  background:linear-gradient(120deg, rgba(0,255,255,0.08), rgba(0,128,255,0.04));
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem 1rem;
+}
+.snapshot-main{
+  flex:2 1 260px;
+}
+.snapshot-risks{
+  flex:1.2 1 200px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  text-align:right;
+}
+.snapshot-line{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+  align-items:center;
+  margin-bottom:.1rem;
+}
+.snapshot-line.small{
+  font-size:.8rem;
+  opacity:.9;
+}
+.snap-icon{
+  font-size:.9rem;
+  opacity:.9;
+}
+.snap-name{
+  font-weight:600;
+}
+.snap-pill{
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.25);
+  padding:0 .55rem;
+  font-size:.78rem;
+  opacity:.9;
+}
+.snap-pill.secondary{
+  border-style:dashed;
+}
+.snap-pill.priority{
+  border-color:rgba(255,196,0,0.7);
+}
+.snapshot-risks span{
+  font-size:.78rem;
+  opacity:.85;
+}
+/* PATCH B: narrower signature box */
+.signature-box{
+  max-width:380px;
+}
+.signature-box canvas{
+  width:100%;
+}
+/* PATCH C: snapshot photo + ID/admit pills */
+.snap-photo{
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.1rem;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.3);
+}
+.snap-name-block{
+  display:flex;
+  flex-direction:column;
+  gap:.15rem;
+}
+.compact-row{
+  margin-bottom:0;
+}
+.id-pill{
+  border-style:solid;
+}
+/* Priority coloring */
+.snap-pill.priority-low{
+  border-color:rgba(0,200,0,0.7);
+  background:rgba(0,200,0,0.15);
+}
+.snap-pill.priority-med{
+  border-color:rgba(255,196,0,0.9);
+  background:rgba(255,196,0,0.15);
+}
+.snap-pill.priority-high{
+  border-color:rgba(255,80,80,0.9);
+  background:rgba(255,80,80,0.18);
+}
+/* PATCH C: adjust patient-banner to host snapshot card */
+.patient-banner{
+  background:transparent;
+  border-radius:0;
+  padding:0;
+}
+/* PATCH D: compact snapshot + sticky banner + priority stripe */
+.patient-banner{
+}
+.patient-snapshot{
+  margin:0 0 .5rem 0;
+  padding:.5rem .9rem;
+  gap:.35rem .75rem;
+  position:relative;
+}
+.snap-photo{
+  width:32px;
+  height:32px;
+  font-size:1rem;
+}
+.patient-snapshot::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:6px;
+  border-radius:.75rem 0 0 .75rem;
+  background:var(--priority-color, rgba(0,255,255,0.5));
+}
+
+/* Admissions vitals: two-column layout */
+.vitalGrid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.5rem 1rem;
+}
+.vitalGrid .vitalRow{
+  flex:1 1 210px;
+}
+
+/* Sex radio group */
+.sex-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.5rem;
+}
+
+/* Priority triage pills (1–5) */
+.priority-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.4rem;
+  margin:0.25rem 0 0.75rem;
+}
+.priority-pill{
+  border-radius:999px;
+  border:1px solid #cbd5e1;
+  padding:0.25rem 0.7rem;
+  background:#f8fafc;
+  font-size:0.85rem;
+  cursor:pointer;
+  transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.priority-pill:hover{
+  transform:translateY(-1px);
+}
+.priority-pill.active{
+  color:#0f172a;
+  border-color:#0f172a;
+  background:#e0f2fe;
+}
+.priority-pill.low.active{
+  border-color:#16a34a;
+  background:#dcfce7;
+  color:#166534;
+}
+.priority-pill.med.active{
+  border-color:#eab308;
+  background:#fef9c3;
+  color:#854d0e;
+}
+.priority-pill.high.active{
+  border-color:#dc2626;
+  background:#fee2e2;
+  color:#7f1d1d;
+}
+
+/* PATCH F: Provider patient snapshot Option A – medical panel card */
+.patient-banner{
+  background:transparent;
+}
+.patient-snapshot{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  box-shadow:0 8px 20px rgba(15,23,42,0.18);
+}
+.snap-photo{
+  background:#e5e7eb;
+  border:1px solid #cbd5e1;
+  color:#111827;
+  background-size:cover;
+  background-position:center;
+}
+
+/* PATCH G: age-band based subtle accents on snapshot border */
+.patient-banner[data-age-band="infant"] .patient-snapshot,
+.patient-banner[data-age-band="child"] .patient-snapshot{
+  border-color:#38bdf8;
+}
+.patient-banner[data-age-band="teen"] .patient-snapshot,
+.patient-banner[data-age-band="young-adult"] .patient-snapshot{
+  border-color:#6366f1;
+}
+.patient-banner[data-age-band="senior"] .patient-snapshot,
+.patient-banner[data-age-band="elder"] .patient-snapshot{
+  border-color:#f97316;
+}
+
+/* Admissions: optional data status flags in Recent Encounters */
+.adm-optional-flags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.25rem 0.5rem;
+  font-size:0.75rem;
+}
+.adm-optional-flags .flag{
+  padding:0.1rem 0.4rem;
+  border-radius:999px;
+  border:1px solid #e5e7eb;
+}
+.adm-optional-flags .flag.on{
+  background:#ecfdf5;
+  border-color:#16a34a33;
+  color:#166534;
+}
+.adm-optional-flags .flag.off{
+  background:#f9fafb;
+  color:#6b7280;
+}
+
+/* Assessment tri-state label colors (Unknown / No / Yes) */
+.switch-label.unknown{
+  background:#e5e7eb;
+  color:#6b7280;
+}
+.switch-label.no{
+  background:#fca5a5; /* Option B medium red */
+  color:#dc2626;
+}
+.switch-label.yes{
+  background:#bbf7d0;
+  color:#166534;
+}
+
+/* Suggested scoring methods panel on Provider → Condition screen */
+.score-suggest-panel{
+  margin-bottom: 1rem;
+}
+.score-suggest-panel-inner{
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+.score-suggest-panel-inner h3{
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+}
+.score-suggest-panel-inner .muted.small{
+  margin-bottom: 0.5rem;
+}
+.score-suggest-cards{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.score-suggest-card{
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #eef2ff;
+  border: 1px solid #e0e7ff;
+  font-size: 0.85rem;
+  flex: 1 1 220px;
+}
+.score-suggest-name{
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+.score-suggest-reason{
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+.score-suggest-empty{
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f9fafb;
+  border: 1px dashed #e5e7eb;
+}
+
+
+/* ---- Score suggestion Pros/Cons details ---- */
+.score-details-toggle{
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.score-details-toggle:hover{ background: #f9fafb; }
+
+.score-details-body{
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.75rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+.score-details-section{ margin-bottom: 0.55rem; }
+.score-details-section:last-child{ margin-bottom: 0; }
+
+.score-details-h{
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+.score-details-p{
+  font-size: 0.85rem;
+  line-height: 1.25rem;
+  color: #374151;
+}
+.score-details-ul{
+  margin: 0.15rem 0 0 1.0rem;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.25rem;
+  color: #374151;
+}
+.score-details-caution{
+  background: #fff7ed;
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #fed7aa;
+}
+/* ===========================
+   Encounter Priority Styling
+   =========================== */
+
+tr.urgent-row {
+  background-color: #fff1f1;
+  border-left: 5px solid #d32f2f;
+}
+
+.priority-low {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.priority-medium {
+  background: #fffde7;
+  color: #f9a825;
+}
+
+.priority-high {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.priority-urgent {
+  background: #ffebee;
+  color: #c62828;
+}
